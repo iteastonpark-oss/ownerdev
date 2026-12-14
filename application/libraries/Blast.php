@@ -9,7 +9,7 @@ class Blast
 	// Legacy aliases (for backward compatibility)
 	var $token_wa;
 	var $username_wa;
-	var $base_url = 'https://api.watzap.id/v1';
+	var $base_url = 'https://api.pingmoji.com/v1';
 	var $credential_checked = false;
 
 	function __construct($apiKey = 'HLNW0LHSBP6JSBS3', $numberKey = 'HCmUsMD6PTtlcHcx')
