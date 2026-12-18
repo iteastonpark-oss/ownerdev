@@ -16,7 +16,7 @@
 		.material-symbols-outlined { font-size: 22px; }
 		.dok { position: fixed; top: 60px; left: 0; right: 0; bottom: 0; padding: 12px; }
 		.dok .kertas { width: 100%; height: 100%; background: #fff; border: 1px solid #E5E7EB; border-radius: 16px; overflow: hidden; }
-		.dok .kertas { overflow: auto; -webkit-overflow-scrolling: touch; }
+		.dok .kertas { overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 		/* dokumen lama berukuran kertas (~800px): dirender selebar itu lalu diperkecil agar pas layar HP */
 		.dok iframe { width: 800px; border: 0; display: block; transform-origin: 0 0; }
 		.catatan { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); font-size: 12px; color: #6B7280; text-align: center; background: #F8F9FA; }
@@ -45,7 +45,9 @@
 				f.style.height = tinggi + 'px';
 				f.style.transform = 'scale(' + skala + ')';
 				f.parentNode.style.height = '';
+				// transform tidak mengubah ukuran tata letak: kurangi sisa lebar & tinggi agar tidak bisa digeser ke samping
 				f.style.marginBottom = (tinggi * (skala - 1)) + 'px';
+				f.style.marginRight = (800 * (skala - 1)) + 'px';
 			}
 			f.addEventListener('load', function () { pas(); setTimeout(pas, 800); });
 			window.addEventListener('resize', pas);
