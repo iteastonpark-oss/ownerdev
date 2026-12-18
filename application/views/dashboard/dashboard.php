@@ -12,8 +12,9 @@ $controller = strtolower($this->uri->segment(1));
 ?>
 
 <div class="mb-lg">
-    <!-- Welcome Card -->
-    <div class="bg-primary rounded-xl p-xl text-on-primary mb-lg">
+    <?php $this->load->view('dashboard/beranda_hp'); ?>
+    <!-- Welcome Card (desktop) -->
+    <div class="hidden md:block bg-primary rounded-xl p-xl text-on-primary mb-lg">
         <div class="flex flex-col md:flex-row items-center justify-between gap-md">
             <div>
                 <h1 class="font-headline-lg text-headline-lg font-bold mb-sm">Selamat Datang di halaman Portal Owner</h1>
@@ -39,15 +40,15 @@ $controller = strtolower($this->uri->segment(1));
         <?php foreach ($pengumuman_acara as $a):
             $sudah = !empty($a->kehadiran);
         ?>
-            <div class="bg-tertiary-container rounded-xl border border-outline-variant p-lg mb-lg">
+            <div class="bg-surface-container-lowest md:bg-tertiary-container rounded-2xl md:rounded-xl border border-outline-variant p-md md:p-lg mb-lg">
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-md">
                     <div class="flex items-start gap-md min-w-0">
-                        <div class="w-12 h-12 rounded-xl bg-tertiary/20 flex items-center justify-center shrink-0">
+                        <div class="hidden md:flex w-12 h-12 rounded-xl bg-tertiary/20 items-center justify-center shrink-0">
                             <span class="material-symbols-outlined text-tertiary" style="font-size:28px; font-variation-settings:'FILL' 1;">campaign</span>
                         </div>
                         <div class="min-w-0">
-                            <p class="font-label-md text-label-md text-tertiary font-semibold mb-xs">Pengumuman Acara</p>
-                            <h2 class="font-headline-md text-headline-md font-bold text-on-tertiary-container break-words leading-tight"><?= htmlspecialchars($a->nama); ?></h2>
+                            <p class="font-label-md text-label-md font-bold md:font-semibold mb-xs uppercase md:normal-case text-[#B3A22C] md:text-tertiary" style="letter-spacing:.3px">Pengumuman Acara</p>
+                            <h2 class="text-[16px] md:font-headline-md md:text-headline-md font-bold text-on-surface md:text-on-tertiary-container break-words leading-tight"><?= htmlspecialchars($a->nama); ?></h2>
                             <div class="flex flex-wrap items-center gap-md mt-xs font-body-md text-body-md text-on-tertiary-container/80">
                                 <span class="inline-flex items-center gap-xs"><span class="material-symbols-outlined" style="font-size:18px;">schedule</span><?= dash_acara_tgl($a->tgl_mulai); ?></span>
                                 <?php if (!empty($a->lokasi)): ?>
@@ -62,7 +63,7 @@ $controller = strtolower($this->uri->segment(1));
                         </div>
                     </div>
                     <a href="<?= site_url('acara/detail/' . $a->kode); ?>"
-                       class="inline-flex items-center justify-center gap-xs shrink-0 rounded-lg px-lg py-sm font-label-md text-label-md transition-all <?= $sudah ? 'border border-tertiary text-tertiary hover:!bg-tertiary hover:!text-on-tertiary' : 'bg-tertiary text-on-tertiary hover:!bg-[#15803d] hover:!text-white'; ?>">
+                       class="inline-flex items-center justify-center gap-xs shrink-0 w-full md:w-auto rounded-full md:rounded-lg px-lg py-sm font-label-md text-label-md transition-all <?= $sudah ? 'border border-primary-container md:border-tertiary text-primary md:text-tertiary hover:!bg-tertiary hover:!text-on-tertiary' : 'bg-primary-container md:bg-tertiary text-white md:text-on-tertiary hover:!bg-[#15803d] hover:!text-white'; ?>">
                         <span class="material-symbols-outlined" style="font-size:20px;"><?= $sudah ? 'task_alt' : 'check_circle'; ?></span><?= $sudah ? 'Kehadiran Terkonfirmasi' : 'Konfirmasi Kehadiran'; ?>
                     </a>
                 </div>
@@ -70,8 +71,8 @@ $controller = strtolower($this->uri->segment(1));
         <?php endforeach; ?>
     <?php endif; ?>
 
-    <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+    <!-- Stats Cards (desktop) -->
+    <div class="hidden md:grid grid-cols-1 md:grid-cols-2 gap-md">
         <a href="<?= site_url('bayar/invoice/bayar?id_unit=' . $this->session->id_unit); ?>" class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm hover:shadow-md transition-all">
             <div class="flex items-start justify-between">
                 <div>

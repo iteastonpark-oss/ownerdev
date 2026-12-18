@@ -32,12 +32,17 @@ if (!function_exists('acara_tgl')) {
 ?>
 
 <!-- Acara Aktif -->
-<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm mb-lg">
-	<div class="flex items-center gap-sm px-lg py-md border-b border-outline-variant">
+<!-- tab Aktif / Riwayat di HP (sama dengan aplikasi mobile owner) -->
+<div class="md:hidden grid grid-cols-2 border-b border-outline-variant -mx-sm -mt-sm mb-md" role="tablist">
+	<button type="button" class="acara-tab-hp py-sm font-medium" data-tab="acara-aktif" style="color:#B3A22C;border-bottom:3px solid #B3A22C">Aktif</button>
+	<button type="button" class="acara-tab-hp py-sm font-medium text-on-surface-variant" data-tab="acara-riwayat" style="border-bottom:3px solid transparent">Riwayat</button>
+</div>
+<div id="acara-aktif" class="md:block md:bg-surface-container-lowest md:rounded-xl md:border md:border-outline-variant md:shadow-sm mb-lg">
+	<div class="hidden md:flex items-center gap-sm px-lg py-md border-b border-outline-variant">
 		<span class="material-symbols-outlined text-primary">event</span>
 		<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Acara Aktif</h2>
 	</div>
-	<div class="p-lg">
+	<div class="md:p-lg">
 		<?php if (empty($aktif)): ?>
 			<div class="text-center py-lg text-on-surface-variant">
 				<span class="material-symbols-outlined" style="font-size:40px;">event_busy</span>
@@ -46,9 +51,9 @@ if (!function_exists('acara_tgl')) {
 		<?php else: ?>
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
 				<?php foreach ($aktif as $a): ?>
-					<div class="rounded-xl border border-outline-variant p-md flex flex-col">
-						<div class="flex items-start justify-between gap-sm mb-sm">
-							<h3 class="flex-1 min-w-0 break-words font-headline-md text-headline-md font-semibold text-on-surface leading-tight"><?= htmlspecialchars($a->nama); ?></h3>
+					<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-md flex flex-col">
+						<div class="flex flex-col-reverse items-start md:flex-row md:justify-between gap-sm mb-sm">
+							<h3 class="flex-1 min-w-0 break-words text-[17px] md:text-headline-md md:font-headline-md font-semibold text-on-surface leading-tight"><?= htmlspecialchars($a->nama); ?></h3>
 							<?= acara_badge($a); ?>
 						</div>
 						<div class="flex items-center gap-xs font-body-md text-body-md text-on-surface-variant mb-xs">
@@ -84,19 +89,19 @@ if (!function_exists('acara_tgl')) {
 </div>
 
 <!-- Riwayat Acara -->
-<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm">
-	<div class="flex items-center gap-sm px-lg py-md border-b border-outline-variant">
+<div id="acara-riwayat" class="hidden md:block md:bg-surface-container-lowest md:rounded-xl md:border md:border-outline-variant md:shadow-sm">
+	<div class="hidden md:flex items-center gap-sm px-lg py-md border-b border-outline-variant">
 		<span class="material-symbols-outlined text-primary">history</span>
 		<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Riwayat Acara</h2>
 	</div>
-	<div class="p-lg">
+	<div class="md:p-lg">
 		<?php if (empty($riwayat)): ?>
 			<div class="text-center py-lg text-on-surface-variant">
 				<span class="material-symbols-outlined" style="font-size:40px;">inbox</span>
 				<p class="font-body-md text-body-md mt-sm">Belum ada riwayat acara.</p>
 			</div>
 		<?php else: ?>
-			<div class="flex flex-col divide-y divide-outline-variant">
+			<div class="flex flex-col divide-y divide-outline-variant bg-surface-container-lowest rounded-2xl border border-outline-variant px-md md:p-0 md:border-0 md:rounded-none">
 				<?php foreach ($riwayat as $r): ?>
 					<div class="flex items-center justify-between gap-md py-sm">
 						<div class="min-w-0">
@@ -116,3 +121,18 @@ if (!function_exists('acara_tgl')) {
 		<?php endif; ?>
 	</div>
 </div>
+
+<script>
+	// tab Aktif/Riwayat hanya di HP; di layar >= md kedua bagian tampil seperti semula
+	document.querySelectorAll('.acara-tab-hp').forEach(function (b) {
+		b.addEventListener('click', function () {
+			document.querySelectorAll('.acara-tab-hp').forEach(function (x) {
+				var on = x === b;
+				x.style.color = on ? '#B3A22C' : '';
+				x.style.borderBottomColor = on ? '#B3A22C' : 'transparent';
+				x.classList.toggle('text-on-surface-variant', !on);
+				document.getElementById(x.dataset.tab).classList.toggle('hidden', !on);
+			});
+		});
+	});
+</script>

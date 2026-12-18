@@ -80,7 +80,7 @@ echo $textToStore;
 <hr class="my-4"/>
 <?php if (isset($p)) { ?>
 	<h6 class="heading-small text-muted mb-4">Repair Data</h6>
-	<table class="table table-sm table-bordered small">
+	<div class="table-responsive"><table class="table table-sm table-bordered small">
 		<thead>
 
 		<tr class="bg-secondary">
@@ -100,11 +100,11 @@ echo $textToStore;
 		}
 		?>
 		</tbody>
-	</table>
+	</table></div>
 <?php }
 if ($d) { ?>
 	<h6 class="heading-small text-muted mb-4"><?= ($t->rab == '0') ? 'Cost' : 'Budget Plan'; ?> </h6>
-	<table class="table table-sm table-bordered small">
+	<div class="table-responsive"><table class="table table-sm table-bordered small">
 		<thead>
 		<tr class="bg-secondary">
 			<th>Name</th>
@@ -150,7 +150,7 @@ if ($d) { ?>
 			<td><span class="font-weight-bold float-right"><?= $this->apl->number_format($total, 1); ?></span></td>
 		</tr>
 		</tfoot>
-	</table>
+	</table></div>
 <?php } ?>
 <div class="row justify-content-end mt-5">
 	<div class="col-xs-4 text-center">
@@ -160,7 +160,7 @@ if ($d) { ?>
 	</div>
 </div>
 <br>
-<table class="table table-bordered">
+<div class="table-responsive"><table class="table table-bordered">
 	<tr>
 		<td class="text-center">
 			<span class="text-muted font-weight-bold">Request  By: Dept Head</span>
@@ -313,12 +313,12 @@ if ($d) { ?>
 		<?php } ?>
 
 	</tr>
-</table>
+</table></div>
 <br>
 
 <?php if (isset($a) and ($a)) { ?>
 	<h6 class="heading-small text-muted mb-4">Note</h6>
-	<table class="table table-sm table-striped">
+	<div class="table-responsive"><table class="table table-sm table-striped">
 
 		<tbody>
 		<?php foreach ($a as $ap) { ?>
@@ -339,11 +339,11 @@ if ($d) { ?>
 		?>
 
 		</tbody>
-	</table>
+	</table></div>
 <?php }
 if (isset($berkas) and ($berkas)) { ?>
 	<h6 class="heading-small text-muted mb-4">File</h6>
-	<table class="table table-sm table-striped">
+	<div class="table-responsive"><table class="table table-sm table-striped">
 		<thead>
 		<tr>
 			<td>Name</td>
@@ -381,13 +381,13 @@ if (isset($berkas) and ($berkas)) { ?>
 		?>
 
 		</tbody>
-	</table>
+	</table></div>
 <?php }
 //if ($proses != 'approval') {
 if ($h) { ?>
 
 	<h6 class="heading-small text-muted mb-4">Job History</h6>
-	<table class="table table-sm table-borderless small">
+	<div class="table-responsive"><table class="table table-sm table-borderless small">
 		<thead>
 
 		<tr class="bg-secondary">
@@ -412,7 +412,7 @@ if ($h) { ?>
 		}
 		?>
 		</tbody>
-	</table>
+	</table></div>
 	<hr class="my-4"/>
 	<?php
 }

@@ -79,7 +79,7 @@ if ($this->session->login && $this->session->tipe == 'owner'
             }
         }
         ?>
-        <div id="panel" style="padding-top:64px">
+        <div id="panel" class="owner-panel" style="padding-top:64px">
             <?php
             $this->load->view($navbar);
             ?>
@@ -100,6 +100,7 @@ if ($this->session->login && $this->session->tipe == 'owner'
 
 
         </div>
+        <?php $this->load->view('layout/bottomnav'); ?>
 
         <script>
             $(document).ready(function () {

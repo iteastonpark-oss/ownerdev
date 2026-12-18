@@ -63,6 +63,7 @@
 
     <!-- Argon CSS -->
     <link type="text/css" href="<?php echo base_url('assets/argon/css/argon.css?v=1.0.0'); ?>" rel="stylesheet">
+    <link type="text/css" href="<?php echo base_url('assets/owner-mobile.css?v=20261219'); ?>" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
