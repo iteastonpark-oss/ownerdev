@@ -12,7 +12,7 @@ $controller = $this->uri->segment(1) . '/' . $this->uri->segment(2);
 ?>
 
 <?php $this->load->view('bayar/_pilih', array('pilih' => 'listrik')); ?>
-<div class="card">
+<div class="card owner-invoice">
 	<div class="card-header">
 		<form action="" method="post">
 			<div class="row mb--5 mt--4">
@@ -33,19 +33,17 @@ $controller = $this->uri->segment(1) . '/' . $this->uri->segment(2);
 		</form>
 	</div>
 	<div class="table-responsive">
-		<table class="table table-datatables table-hover dt-responsive nowrap table-sm" width="100%"
+		<table class="table table-datatables table-hover nowrap table-sm" width="100%"
 			   cellspacing="0">
 			<thead>
 			<tr class="active">
-				<th>No</th>
 				<th>Form</th>
 				<th>Total</th>
-				<th></th>
+				<th>Aksi</th>
 			</tr>
 			</thead>
 			<tfoot>
 			<tr>
-				<td></td>
 				<th>Total</th>
 				<th><span class="pull-right">Rp. <?= $this->apl->number_format($jumlah, 1); ?></span></th>
 				<td></td>
@@ -89,11 +87,7 @@ $controller = $this->uri->segment(1) . '/' . $this->uri->segment(2);
 			],
 			"order": [[0, 'asc']],
 		});
-		table.on('order.dt search.dt', function () {
-			table.column(0, {search: 'applied', order: 'applied'}).nodes().each(function (cell, i) {
-				cell.innerHTML = i + 1;
-			});
-		}).draw();
+
 	});
 
 	function reload_table() {

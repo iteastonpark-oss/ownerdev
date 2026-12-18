@@ -101,9 +101,9 @@ class Invoice extends CI_Controller
 				$td[2] = $r[4] + $r[5];
 				$r[$jumlah - 2] = '<span class="badge badge-warning badge-pill" title="Tagihan belum dibayar">Invoice</span>';
 				$r[$jumlah - 1] = anchor(
-					'#modal_form',
-					'<i class="fa fa-print"></i> Print',
-					'data-id="' . $r[$jumlah - 1] . '" data-toggle="modal" class="print_data btn btn-sm btn-primary"'
+					'bayar/dokumen/lihat/invoice/' . (int) $r[$jumlah - 1],
+					'<i class="fa fa-eye"></i> Lihat',
+					'class="btn btn-sm btn-primary" title="Lihat invoice"'
 				);
 			}
 			if ($r[$jumlah - 2] == 2) {
@@ -111,9 +111,9 @@ class Invoice extends CI_Controller
 
 				$r[$jumlah - 2] = '<span class="badge badge-success badge-pill" title="Sudah dibayar">Payment</span>';
 				$r[$jumlah - 1] = anchor(
-					URLADMIN.'share/ipl?id=' . urlencode(base64_encode($r[$jumlah-1])),
-					'<i class="fa fa-print"></i> Print',
-					'class="btn btn-sm btn-primary" target="_blank" title="Print"'
+					'bayar/dokumen/lihat/ipl/' . (int) $r[$jumlah - 1],
+					'<i class="fa fa-eye"></i> Lihat',
+					'class="btn btn-sm btn-primary" title="Lihat kwitansi"'
 				);
 			}
 			if ($r[$jumlah - 2] == 3) {

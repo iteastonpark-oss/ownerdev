@@ -98,20 +98,16 @@ class Listrik extends CI_Controller
 			$no++;
 			$r = array_values($data);
 			$r[0] = $no;
-			$r[5] = '<span class="pull-right">' . $this->apl->number_format($r[5], 1) . '</span>';
-			$aksi = '<div class="dropdown">'
-				. '<button class="btn btn-secondary" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">'
-				. '<i class="fa fa-ellipsis-v"></i>'
-				. '</button>'
-				. '<div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">'
-					. anchor(URLADMIN . 'share/payment_listrik?id=' . urlencode(base64_encode($r[$jumlah - 1]))
-					, '<i class="fa fa-print"></i> Print'
-					, 'class="dropdown-item"  target="_blank" title="Print"');
-			$r[$jumlah - 1] = $aksi . '</div>';
-			$td[0]=$no;
-			$td[1]=$r[3]."<br>".$r[4];
-			$td[2]=$r[5];
-			$td[3]=$r[$jumlah-1];
+			// kartu seperti daftar invoice: nomor kwitansi + tanggal + status | nominal | Lihat
+			$td[0] = '<small><b>' . $r[3] . '</b></small><br>' . $this->apl->tgl_format($r[4], 1)
+				. ($r[7] !== null && $r[7] !== '' ? ' · ' . ((float) $r[7]) . ' kWh' : '')
+				. '<br><span class="badge badge-success badge-pill" title="Pembelian token listrik">Payment</span>';
+			$td[1] = '<span class="float-right">' . $this->apl->number_format($r[5], 1) . '</span>';
+			$td[2] = anchor(
+				'bayar/dokumen/lihat/listrik/' . (int) $r[$jumlah - 1],
+				'<i class="fa fa-eye"></i> Lihat',
+				'class="btn btn-sm btn-primary" title="Lihat kwitansi"'
+			);
 			$data_array[] = $td;
 
 		}
