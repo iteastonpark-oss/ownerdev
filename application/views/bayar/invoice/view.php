@@ -13,7 +13,8 @@ $controller = $this->uri->segment(1) . '/' . $this->uri->segment(2);
 ?>
 
 
-<div class="card">
+<?php $this->load->view('bayar/_pilih', array('pilih' => 'invoice')); ?>
+<div class="card owner-invoice">
 	<?php
 	//$this->load->view('bayar/invoice/menu');
 	?>

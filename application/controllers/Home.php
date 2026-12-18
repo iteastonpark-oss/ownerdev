@@ -82,9 +82,53 @@ class Home extends CI_Controller
 				->where('a.tampil_dashboard', 1)
 				->order_by('a.tgl_mulai', 'ASC')
 				->get()->result();
+
+			$data['tagihan_terbaru'] = $this->tagihanTerbaru($id_bast);
 		}
 		$this->load->view('home', $data);
 
+	}
+
+	/**
+	 * Invoice terbit paling baru milik unit + sisa tagihannya, untuk kartu "Tagihan Bulan Ini"
+	 * di beranda HP. Rumus sama dengan API mobile (Laravel Api\V1\DashboardController::tagihanTerbaru):
+	 * sisa = detail status 1 - status 2/3; lunas bila sisa <= 0. Null bila belum ada invoice.
+	 */
+	private function tagihanTerbaru($id_bast)
+	{
+		$r = $this->db->select('billing.id_billing, billing.invoice, billing.tanggal_jt')
+			->from('billing')
+			->join('bast', 'bast.id_bast = billing.id_bast')
+			->where(array('billing.hapus' => 0, 'bast.hapus' => 0, 'billing.id_bast' => $id_bast))
+			->order_by('billing.id_billing', 'DESC')->limit(1)
+			->get()->row();
+		if (!$r) {
+			return null;
+		}
+		$sisa = (float) $this->db->select('(SUM(IF(status=1,jumlah,0)) - SUM(IF(status IN(2,3),jumlah,0))) AS sisa', FALSE)
+			->from('billing_detail')
+			->where(array('id_billing' => $r->id_billing, 'hapus' => 0))
+			->get()->row()->sisa;
+		$jt = strtotime((string) $r->tanggal_jt);
+
+		return (object) array(
+			'invoice' => $r->invoice,
+			'jatuh_tempo' => ($jt !== false && $jt >= strtotime('2000-01-01')) ? date('Y-m-d', $jt) : null,
+			'total' => $sisa,
+			'lunas' => $sisa <= 0,
+		);
+	}
+
+	// Menu "Lainnya" (navigasi bawah di HP), sama dengan tab Lainnya aplikasi mobile owner.
+	public function lainnya()
+	{
+		if (!$this->session->login || $this->session->tipe != 'owner') {
+			redirect(site_url(''));
+			return;
+		}
+		$data['judul'] = 'Lainnya';
+		$data['page'] = 'dashboard/lainnya';
+		$this->load->view('home', $data);
 	}
 
 

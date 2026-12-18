@@ -8,7 +8,7 @@
 ?>
 <!-- Footer -->
 <footer
-	class="bg-surface-container-lowest text-on-surface-variant w-full py-lg px-margin-desktop border-t border-outline-variant mt-auto">
+	class="hidden md:block bg-surface-container-lowest text-on-surface-variant w-full py-lg px-margin-desktop border-t border-outline-variant mt-auto">
 	<div class="max-w-max-width mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
 		<div class="flex flex-col items-center md:items-start gap-xs">
 			<div class="font-label-md text-label-md font-bold text-primary">Easton Park Residence Jatinangor</div>

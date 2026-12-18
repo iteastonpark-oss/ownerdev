@@ -11,6 +11,7 @@
 $controller = $this->uri->segment(1) . '/' . $this->uri->segment(2);
 ?>
 
+<?php $this->load->view('bayar/_pilih', array('pilih' => 'listrik')); ?>
 <div class="card">
 	<div class="card-header">
 		<form action="" method="post">
