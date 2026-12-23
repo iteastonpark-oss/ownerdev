@@ -18,8 +18,8 @@ class Blast
 		$this->db = $CI->load->database('default', TRUE);
 		$this->apl = $CI->load->library('apl', TRUE);
 
-		$this->api_key = (string) $this->resolveCredential($apiKey, 'BLAST_API_KEY', 'HLNW0LHSBP6JSBS3');
-		$this->number_key = (string) $this->resolveCredential($numberKey, 'BLAST_NUMBER_KEY', 'zw0ekX6cyRQA3ghf');
+		$this->api_key = (string) $this->resolveCredential($apiKey, 'BLAST_API_KEY');
+		$this->number_key = (string) $this->resolveCredential($numberKey, 'BLAST_NUMBER_KEY');
 		$this->syncLegacyAliases();
 	}
 
@@ -27,7 +27,7 @@ class Blast
 	 * Kredensial WA bisa dioverride via env (fastcgi_param) tanpa menyentuh source,
 	 * krn repo ini public — jangan hardcode kredensial baru di sini.
 	 */
-	private function resolveCredential($explicit, $envKey, $default)
+	private function resolveCredential($explicit, $envKey)
 	{
 		if ($explicit !== null && $explicit !== '') {
 			return $explicit;
@@ -42,7 +42,7 @@ class Blast
 			return $_SERVER[$envKey];
 		}
 
-		return $default;
+		return '';
 	}
 
 	private function syncLegacyAliases()
